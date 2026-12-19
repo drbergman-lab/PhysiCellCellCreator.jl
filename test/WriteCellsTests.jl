@@ -1,6 +1,6 @@
 using LightXML
 
-folder = "test_folder"
+folder = mktempdir()
 path_to_ic_cell_xml = joinpath(folder, "cells.xml")
 createICCellXMLTemplate(folder)
 @test isdir(folder)
