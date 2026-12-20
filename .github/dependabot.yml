@@ -1,7 +1,15 @@
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 version: 2
+# Julia dependencies are left to CompatHelper (.github/workflows/CompatHelper.yml),
+# as in the other drbergman-lab packages; running Dependabot on them too
+# produces duplicate compat pull requests.
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/" # Location of package manifests
+    directory: "/"
     schedule:
       interval: "weekly"
+    # All GitHub Actions updates arrive as a single PR.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
